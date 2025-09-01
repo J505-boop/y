@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点击图片有好东西</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .method {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .method:hover {
+            transform: translateY(-5px);
+        }
+        
+        .method-header {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .method-content {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .download-image {
+            display: block;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .download-image:hover {
+            opacity: 0.9;
+        }
+        
+        .code-container {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .methods {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .method {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>点击图片有好东西</h1>
+            <p class="description">好玩的</p>
+        </header>
+        
+        <div class="methods">
+            <!-- 方法1 -->
+            <div class="method">
+                <div class="method-header">点我</div>
+                <div class="method-content">
+                    <a href="https://ys.mihoyo.com/cloud/?autobegin=1&utm_source=default">
+                        <img src="https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+                             alt="下载文档" class="download-image">
+                    </a>
+                 
+            </div>
+            
+            <!-- 方法2 -->
+            <div class="method">
+                <div class="method-content">
+		<div class="method-header">点我</div>
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+                         alt="下载图片" class="download-image" onclick="triggerDownload('https://ys-api.mihoyo.com/event/download_porter/link/ys_cn/official/pc_backup317', 'yuanshen.exe')">
+          
+                </div>
+            </div>
+            
+            <!-- 方法3 -->
+            <div class="method">
+                <div class="method-content">
+                <div class="method-header">点我</div>
+                    <a href="https://ys.mihoyo.com/cloud/?autobegin=1&utm_source=default" 
+                       class="download-image disguised-link">这个和别的不一样</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>玩的开心</p>
+    </footer>
+
+    <script>
+        // 方法2的下载功能
+        function triggerDownload(url, filename) {
+            // 创建隐藏的可下载链接
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+        
+        // 为方法3添加背景图片
+        const disguisedLink = document.querySelector('.disguised-link');
+        disguisedLink.style.backgroundImage = "url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')";
+    </script>
+</body>
+</html>
